@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow • To-Do App</title>
+    <!-- Font Awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="app-container" id="app">
+        <!-- HEADER -->
+        <header class="app-header">
+            <h1><i class="fas fa-list-check"></i> TaskFlow</h1>
+            <span class="task-stats" id="taskStats">0 tasks</span>
+        </header>
+
+        <!-- ADD FORM -->
+        <form class="add-task-form" id="addForm">
+            <div class="input-group">
+                <i class="fas fa-pencil"></i>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What do you need to do?"
+                    required
+                    autocomplete="off"
+                />
+            </div>
+            <div class="input-group">
+                <i class="fas fa-calendar-day"></i>
+                <input type="datetime-local" id="datetimeInput" />
+            </div>
+            <button type="submit" class="btn-add">
+                <i class="fas fa-plus"></i> Add Task
+            </button>
+        </form>
+
+        <!-- FILTER BAR -->
+        <div class="filter-bar">
+            <div class="filter-group" id="filterGroup">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="active">Active</button>
+                <button data-filter="completed">Completed</button>
+            </div>
+            <div class="sort-options">
+                <label for="sortSelect"><i class="fas fa-arrow-up-wide-short"></i></label>
+                <select id="sortSelect">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="due">Due date</option>
+                    <option value="alpha">A → Z</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- TASK LIST -->
+        <div class="task-list" id="taskList">
+            <!-- rendered by JavaScript -->
+        </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <h2><i class="fas fa-pen-to-square"></i> Edit Task</h2>
+            <form id="editForm">
+                <div class="field">
+                    <label for="editTitle">Task</label>
+                    <input type="text" id="editTitle" required />
+                </div>
+                <div class="field">
+                    <label for="editDatetime">Date &amp; Time</label>
+                    <input type="datetime-local" id="editDatetime" />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn-save">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
